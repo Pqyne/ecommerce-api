@@ -11,19 +11,45 @@ A clean, transactional E-commerce REST API built with FastAPI and SQLAlchemy, fe
 ## Tech Stack
 - Python 3.12+
 - FastAPI & Uvicorn
-- SQLAlchemy (SQLite)
+- SQLAlchemy (SQLite) & Pytest
+
+## Configuration
+Copy `.env.example` to `.env`:
+```bash
+cp .env.example .env
+```
 
 ## Quick Start
+
+### Docker
+```bash
+docker compose up --build
+```
+
+### Local (Windows / Linux)
 Run `run.bat` on Windows, or execute:
 ```bash
 pip install -r requirements.txt
 uvicorn app.main:app --host 127.0.0.1 --port 8002 --reload
 ```
 
-## API Endpoints
-- `GET /health` - Service health check
-- `POST /products` - Add a new product
-- `GET /products` - List products (optional `?category=` filter)
-- `POST /orders` - Place an order and deduct stock
-- `GET /orders/{order_id}` - Retrieve order details and items
-- `PATCH /orders/{order_id}/status` - Update order status
+## Running Tests
+```bash
+pytest -v
+```
+
+## API Examples (cURL)
+
+Create Product:
+```bash
+curl -X POST http://127.0.0.1:8002/products \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Laptop","category":"electronics","price":1200,"stock":10}'
+```
+
+Place Order:
+```bash
+curl -X POST http://127.0.0.1:8002/orders \
+  -H "Content-Type: application/json" \
+  -d '{"customer_email":"buyer@example.com","items":[{"product_id":1,"quantity":2}]}'
+```
