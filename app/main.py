@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import os
 from typing import List
 
 from fastapi import Depends, FastAPI, HTTPException, status
@@ -6,7 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String, create_engine
 from sqlalchemy.orm import Session, declarative_base, relationship, sessionmaker
 
-DATABASE_URL = "sqlite:///./ecommerce.db"
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./ecommerce.db")
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
